@@ -9,7 +9,7 @@ test.describe.configure({ mode: "serial" });
 
 dotenv.config({ path: path.resolve(__dirname, "../.env.local") });
 
-test("xxxxxxxxxx", async ({ page }) => {
+test("cron", async ({ page }) => {
   const drupalPage = new DrupalPage(page);
 
   await drupalPage.goToPath("/admin/config/system/cron");
