@@ -199,16 +199,6 @@ and store cassettes in `tests/vcr-cassettes`.
 
 ---
 
-## Feature flags
-
-Some features are not yet ready for production, but can be enabled by settings in `settings.local.php`:
-
-``` php
-# settings.local.php
-// Enable setting responsible party on matter
-$settings['os2forms_f2']['archive']['matter_responsible_party_identifier']['enabled'] = TRUE;
-```
-
 ## Global settings
 
 If need be, the user manual URLs can be overridden in `settings.local.php`:

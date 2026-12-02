@@ -20,7 +20,6 @@ use Drupal\os2forms_f2\Plugin\AdvancedQueue\JobType\F2;
 use Drupal\os2forms_f2\Plugin\WebformHandler\WebformHandlerF2;
 use Drupal\os2forms_f2\Repository\F2ItemRepository;
 use Drupal\os2forms_f2\Settings;
-use Drupal\os2forms_f2\Settings\ArchiveSettings;
 use Drupal\os2forms_f2\Settings\ArchiveSettings\ArchiveTarget;
 use Drupal\os2forms_f2\Settings\HandlerSettings;
 use Drupal\webform\WebformSubmissionInterface;
@@ -28,7 +27,7 @@ use Drupal\webform\WebformTokenManagerInterface;
 use Drupal\webform_attachment\Element\WebformAttachmentBase;
 use ItkDev\F2ApiClient\Model\Document;
 use ItkDev\F2ApiClient\Model\Matter;
-use ItkDev\F2ApiClient\Model\Party;
+use ItkDev\F2ApiClient\Model\PartyReference;
 use Psr\Log\LoggerInterface;
 use Psr\Log\LoggerTrait;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -445,22 +444,14 @@ final readonly class WebformHelperF2 implements LoggerInterface {
    * Set responsible party on matter if requested.
    */
   private function setMatterResponsible(Matter $matter, HandlerSettings $handlerSettings): void {
-    if (!ArchiveSettings::isMatterResponsiblePartyEnabled()) {
-      return;
-    }
-
-    $partyIdentifier = $handlerSettings->archive->archiveTargetCase->matterResponsiblePartyIdentifier;
-    if (NULL != $partyIdentifier) {
-      $responsible = new Party();
-      if ($partyNumber = filter_var($partyIdentifier, FILTER_VALIDATE_INT)) {
-        $responsible->partyNumber = $partyNumber;
-      }
-      elseif ($email = filter_var($partyIdentifier, FILTER_VALIDATE_EMAIL)) {
+    $partyIdentifier = trim((string) $handlerSettings->archive->archiveTargetCase->matterResponsiblePartyIdentifier);
+    if ('' !== $partyIdentifier) {
+      $responsible = new PartyReference();
+      if ($email = filter_var($partyIdentifier, FILTER_VALIDATE_EMAIL)) {
         $responsible->email = $email;
       }
       else {
-        // Unhandled value.
-        return;
+        $responsible->login = $partyIdentifier;
       }
       $matter->responsible = $responsible;
     }

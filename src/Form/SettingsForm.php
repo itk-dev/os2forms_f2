@@ -302,6 +302,20 @@ DESCRIPTION, [
         '#description' => $this->t('If set, a form builder can override whether a not a matter is archived in the F2 handler settings', options: ['context' => 'os2forms_f2']),
         '#default_value' => $settings->archiveTargetCase?->matterArchivedAllowOverride,
       ],
+
+      ArchiveTargetCase::MATTER_RESPONSIBLE_PARTY_IDENTIFIER_DEFAULT_VALUE => [
+        '#type' => 'textfield',
+        '#title' => $this->t('Responsible party', options: ['context' => 'os2forms_f2']),
+        '#description' => $this->t('The party responsible for the matter that will be created. Can be an email or a login which uniquely identifies a party', options: ['context' => 'os2forms_f2']),
+        '#default_value' => $settings->archiveTargetCase?->matterResponsiblePartyIdentifierDefaultValue,
+      ],
+
+      ArchiveTargetCase::MATTER_RESPONSIBLE_PARTY_IDENTIFIER_ALLOW_OVERRIDE => [
+        '#type' => 'checkbox',
+        '#title' => $this->t('Allow override', options: ['context' => 'os2forms_f2']),
+        '#description' => $this->t('If set, a form builder can override the responsible party in the F2 handler settings', options: ['context' => 'os2forms_f2']),
+        '#default_value' => $settings->archiveTargetCase?->matterResponsiblePartyIdentifierAllowOverride,
+      ],
     ];
 
     $description = empty($settings->queue)

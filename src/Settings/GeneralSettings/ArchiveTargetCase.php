@@ -47,4 +47,10 @@ final class ArchiveTargetCase extends AbstractSettings {
   const string MATTER_ARCHIVED_ALLOW_OVERRIDE = 'matter_archived_allow_override';
   public bool $matterArchivedAllowOverride = FALSE;
 
+  const string MATTER_RESPONSIBLE_PARTY_IDENTIFIER_DEFAULT_VALUE = 'matter_responsible_party_identifier_default_value';
+  public ?string $matterResponsiblePartyIdentifierDefaultValue = NULL;
+
+  const string MATTER_RESPONSIBLE_PARTY_IDENTIFIER_ALLOW_OVERRIDE = 'matter_responsible_party_identifier_allow_override';
+  public bool $matterResponsiblePartyIdentifierAllowOverride = FALSE;
+
 }
