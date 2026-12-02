@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0] - 2026-11-10
 
+* [PR-18](https://github.com/itk-dev/os2forms_f2/pull/18)
+  Added matter responsible setting
 * [PR-17](https://github.com/itk-dev/os2forms_f2/pull/17)
   * Add attachment element token
   * Added more global defaults
