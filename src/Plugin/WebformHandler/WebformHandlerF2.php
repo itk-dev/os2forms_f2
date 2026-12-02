@@ -350,10 +350,25 @@ DESCRIPTION, [
 
           ArchiveTargetCase::MATTER_RESPONSIBLE_PARTY_IDENTIFIER => [
             '#type' => 'textfield',
-            '#title' => $this->t('Responsible party identifier', options: ['context' => 'os2forms_f2']),
-            '#description' => $this->t('The party responsible for the matter that will be created. Can be a party number or an email address.', options: ['context' => 'os2forms_f2']),
-            '#default_value' => $settings->archiveTargetCase->matterResponsiblePartyIdentifier ?? NULL,
-            '#access' => ArchiveSettings::isMatterResponsiblePartyEnabled(),
+            '#title' => $this->t('Responsible party', options: ['context' => 'os2forms_f2']),
+            '#required' => FALSE,
+            '#description' => $this->t('The party responsible for the matter that will be created. Can be an email or a login which uniquely identifies a party', options: ['context' => 'os2forms_f2']),
+            '#default_value' => $settings->archiveTargetCase->matterResponsiblePartyIdentifier ?? $generalSettings->archiveTargetCase->matterResponsiblePartyIdentifierDefaultValue ?? NULL,
+
+            // This element's label indicates that the element is required, but
+            // it is not. Therefore, we use a hack to show the element as being
+            // not required!
+            '#states' => [
+              'required' => [
+                ':input[name="settings[' . implode('][', [
+                  self::ID,
+                  ArchiveSettings::NAME,
+                  ArchiveSettings::ARCHIVE_TARGET,
+                ]) . ']"]' => [
+                  'value' => 'this-is-a-hack',
+                ],
+              ],
+            ],
           ],
         ],
 
@@ -421,6 +436,11 @@ DESCRIPTION, [
       $element = &$form[self::ID][ArchiveSettings::NAME][ArchiveTargetCase::NAME][ArchiveTargetCase::MATTER_ARCHIVED];
       $element['#type'] = 'hidden';
       $element['#default_value'] = $generalSettings->archiveTargetCase->matterArchivedDefaultValue ? '1' : '0';
+    }
+    if (!($generalSettings->archiveTargetCase->matterResponsiblePartyIdentifierAllowOverride ?? TRUE)) {
+      $element = &$form[self::ID][ArchiveSettings::NAME][ArchiveTargetCase::NAME][ArchiveTargetCase::MATTER_RESPONSIBLE_PARTY_IDENTIFIER];
+      $element['#type'] = 'hidden';
+      $element['#default_value'] = $generalSettings->archiveTargetCase->matterResponsiblePartyIdentifierDefaultValue ?? NULL;
     }
 
     // Show some details in the archive target.
@@ -517,25 +537,6 @@ DESCRIPTION, [
                 '@case_identifier' => $caseIdentifier,
                 '@message' => $throwable->getMessage(),
               ], options: ['context' => 'os2forms_f2']));
-            }
-          }
-
-          if (ArchiveSettings::isMatterResponsiblePartyEnabled()) {
-            // Validate responsible party identifier.
-            $key = [
-              self::ID,
-              ArchiveSettings::NAME,
-              ArchiveTargetCase::NAME,
-              ArchiveTargetCase::MATTER_RESPONSIBLE_PARTY_IDENTIFIER,
-            ];
-            $partyIdentifier = trim((string) $form_state->getValue($key));
-            if ('' !== $partyIdentifier) {
-              if (FALSE === filter_var($partyIdentifier, FILTER_VALIDATE_INT)
-              && FALSE === filter_var($partyIdentifier, FILTER_VALIDATE_EMAIL)) {
-                $setError($key, t('Party identifier "@party_identifier" must be an integer or an email address.', [
-                  '@party_identifier' => $partyIdentifier,
-                ], options: ['context' => 'os2forms_f2']));
-              }
             }
           }
 
