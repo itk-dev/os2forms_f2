@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-11-10
+## [1.0.0] - 2026-12-03
 
 * [PR-18](https://github.com/itk-dev/os2forms_f2/pull/18)
   Added matter responsible setting
