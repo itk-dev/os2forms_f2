@@ -291,7 +291,8 @@ tasks:
 
   playwright:install:
     desc: Install Playwright stuff
-    cmd: ddev playwright-install --pm npm
+    # @todo Running `ddev install-playwright` takes a looong time …
+    # cmd: ddev install-playwright
 
   user-manual:images:generate:
     desc: Generate user manual images

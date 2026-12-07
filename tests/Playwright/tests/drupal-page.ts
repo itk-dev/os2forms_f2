@@ -1,5 +1,7 @@
 import { APIResponse, Page } from "@playwright/test";
-import path from "path";
+import path from "node:path";
+import * as cp from "node:child_process";
+import { Shescape } from "shescape";
 
 export interface ExpandSelectOptions {
   selector: string;
@@ -83,6 +85,8 @@ header.region-sticky--is-sticky + .sticky-shadow {
   }
 
   async drush(args: string[]): Promise<APIResponse<any>> {
+    console.debug('drush', args, process.env)
+
     return this.page.request.post(this.drushUrl, {
       data: args,
       timeout: 4000,
