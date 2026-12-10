@@ -89,8 +89,8 @@ const revealMousePointer = ({ element, selector, x, y, cursor, position }) => {
   return mousePointer;
 };
 
-const expandSelect = ({ selector, hover, mouse }) => {
-  console.log("expandSelect", { selector, hover, mouse });
+const expandSelect = ({ selector, hover, mouse, anchor }) => {
+  console.log("expandSelect", { selector, hover, mouse, anchor });
 
   if (!selector) {
     throw new Error("Selector not defined");
@@ -107,12 +107,8 @@ const expandSelect = ({ selector, hover, mouse }) => {
     throw new Error(`Element ${el} is a multiple select`);
   }
   const rect = el.getBoundingClientRect();
-  // const wrapper = document.createElement("div");
-  // el.after(wrapper);
-  // wrapper.classList.add("ui-select");
   const wrapper = createElement("div", { class: ["ui-select"] });
   wrapper.style.left = px(rect.left);
-  wrapper.style.top = px(rect.top);
   wrapper.style.width = px(el.offsetWidth);
   [...el.options].forEach((option, index) => {
     const item = wrapper.appendChild(document.createElement("div"));
@@ -131,6 +127,19 @@ const expandSelect = ({ selector, hover, mouse }) => {
       }
     }
   });
+  // @todo Mouse must follow hovered item!
+  switch (anchor) {
+  case "bottom":
+    wrapper.style.bottom = px(window.innerHeight-rect.top-rect.height);
+    break;
+  case "center":
+    const wrapperRect = wrapper.getBoundingClientRect();
+    wrapper.style.top = px(rect.top-(wrapperRect.height-rect.height)/2);
+    break;
+  default:
+    wrapper.style.top = px(rect.top);
+    break;
+  }
 
   return wrapper;
 };

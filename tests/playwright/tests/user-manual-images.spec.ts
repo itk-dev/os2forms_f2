@@ -22,7 +22,8 @@ test("cron", async ({ page }) => {
   });
 
   await drupalPage.takeScreenshot("cron-before");
-  const response = await drupalPage.drush(["core:cron"]);
+  const result = await drupalPage.drush("core:cron");
+  console.debug("result", {result})
   await drupalPage.goToPath("/admin/config/system/cron");
   await drupalPage.takeScreenshot("cron-after");
 
@@ -39,6 +40,22 @@ test("cron", async ({ page }) => {
   });
 
   await drupalPage.takeScreenshot("cron-interval");
+
+  await drupalPage.goToPath("/admin/config/system/cron");
+  await drupalPage.expandSelect({
+    selector: '[data-drupal-selector="edit-interval"]',
+    hover: "6 timer",
+    anchor: "center",
+  });
+  await drupalPage.takeScreenshot("cron-interval-center");
+
+  await drupalPage.goToPath("/admin/config/system/cron");
+  await drupalPage.expandSelect({
+    selector: '[data-drupal-selector="edit-interval"]',
+    hover: "6 timer",
+    anchor: "bottom",
+  });
+  await drupalPage.takeScreenshot("cron-interval-bottom");
 });
 
 const submitSelector = 'input[data-drupal-selector="edit-submit"]';
@@ -315,7 +332,7 @@ screenshooting ${selector}
   await screenshot("webform-handler-select-f2", ".webform-ui-dialog");
 
   // Aarhus is very restrictive
-  await drush([
+  await drush(
     "--yes",
     "config:set",
     "os2forms_f2.settings",
@@ -338,7 +355,7 @@ screenshooting ${selector}
       },
       queue: "os2forms_f2",
     }),
-  ]);
+  );
 
   await goto(
     "admin/structure/webform/manage/os2forms_f2_test_000/handlers/add/os2forms_f2_f2",
@@ -350,7 +367,7 @@ screenshooting ${selector}
   );
 
   // Allow overriding archive target and matter properties
-  await drush([
+  await drush(
     "--yes",
     "config:set",
     "os2forms_f2.settings",
@@ -374,7 +391,7 @@ screenshooting ${selector}
       },
       queue: "os2forms_f2",
     }),
-  ]);
+  );
 
   await goto(
     "admin/structure/webform/manage/os2forms_f2_test_000/handlers/add/os2forms_f2_f2",
@@ -638,7 +655,7 @@ screenshooting ${selector}
     });
   };
 
-  await drush([
+  await drush(
     "sql:query",
     `
 TRUNCATE advancedqueue;
@@ -649,7 +666,7 @@ TRUNCATE os2forms_f2_f2_item;
 ALTER TABLE webform_submission AUTO_INCREMENT = 1;
 UPDATE webform SET next_serial = 1;
 `,
-  ]);
+  );
 
   await goto("webform/os2forms_f2_test_000");
   await screenshot("form-empty");
@@ -669,7 +686,7 @@ UPDATE webform SET next_serial = 1;
 
   await vcrRecord(context);
 
-  await drush(["advancedqueue:queue:process", "os2forms_f2"]);
+  await drush("advancedqueue:queue:process", "os2forms_f2");
 
   await goto(
     "admin/structure/webform/manage/os2forms_f2_test_000/submission/1/log",

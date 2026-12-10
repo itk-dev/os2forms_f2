@@ -2,6 +2,13 @@ import { APIResponse, Page } from "@playwright/test";
 import path from "node:path";
 import * as cp from "node:child_process";
 import { Shescape } from "shescape";
+import {ChildProcess} from "node:child_process";
+import util from 'util';
+
+const shescape = new Shescape({
+  shell: true,
+  flagProtection: false,
+});
 
 export interface ExpandSelectOptions {
   selector: string;
@@ -29,20 +36,17 @@ export class DrupalPage {
   private page: Page;
   private locale: string;
   private context: string;
-  private drushUrl: string;
 
   constructor(
     page: Page,
     {
       context = "drupal",
       locale = "da",
-      drushUrl = "/os2forms-test-playwright/exec/drush",
-    }: { context?: string; locale?: string; drushUrl?: string } = {},
+    }: { context?: string; locale?: string; } = {},
   ) {
     this.page = page;
     this.context = context;
     this.locale = locale;
-    this.drushUrl = drushUrl;
   }
 
   async goToPath(path: string, options = {}) {
@@ -84,13 +88,12 @@ header.region-sticky--is-sticky + .sticky-shadow {
     });
   }
 
-  async drush(args: string[]): Promise<APIResponse<any>> {
-    console.debug('drush', args, process.env)
+  async drush(...args: string[]): Promise<any> {
+    const command = `vendor/bin/drush ${shescape.escapeAll(args).join(' ')}`
+    console.debug("drush", args, {command})
 
-    return this.page.request.post(this.drushUrl, {
-      data: args,
-      timeout: 4000,
-    });
+    // https://stackoverflow.com/a/64135437
+    return util.promisify(cp.exec)(command, {cwd: process.env.DDEV_APPROOT});
   }
 
   async expandSelect(options: ExpandSelectOptions) {

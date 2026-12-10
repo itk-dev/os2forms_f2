@@ -5,15 +5,22 @@
         background-color: white;
         padding: 10em;
       }
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+      }
       section {
-        width: 30%;
-float: left;
+        flex: 1 1 33%;
+        min-height: 200px;
+        /* width: 20%; */
+        /* float: left; */
       }
     </style>
 
     <link href="../css/module.css" rel="stylesheet"/>
   </head>
   <body>
+    <div class="container">
     <section>
     <select>
       <option>A</option>
@@ -30,6 +37,56 @@ float: left;
           // cursor: "beachball",
           // position: ["left",],
         }
+      })
+      // console.debug({el})
+      // setTimeout(() => {
+      //   el.remove()
+      // }, 2000);
+    </script>
+    </section>
+
+    <section id="select-center">
+    <select>
+      <option>A</option>
+      <option selected>M a x</option>
+      <option>– – –</option>
+      <option>Aaa</option>
+    </select>
+    <script type="module">
+      import { expandSelect } from "../js/module.js";
+      const el = expandSelect({
+        selector: "#select-center select",
+        hover: "Aaa",
+        mouse: {
+          // cursor: "beachball",
+          // position: ["left",],
+        },
+        anchor: "center",
+      })
+      // console.debug({el})
+      // setTimeout(() => {
+      //   el.remove()
+      // }, 2000);
+    </script>
+    </section>
+
+    <section id="select-bottom">
+    <select>
+      <option>A</option>
+      <option selected>M a x</option>
+      <option>– – –</option>
+      <option>Aaa</option>
+    </select>
+    <script type="module">
+      import { expandSelect } from "../js/module.js";
+      const el = expandSelect({
+        selector: "#select-bottom select",
+        hover: "Aaa",
+        mouse: {
+          // cursor: "beachball",
+          // position: ["left",],
+        },
+        anchor: "bottom",
       })
       // console.debug({el})
       // setTimeout(() => {
@@ -75,6 +132,7 @@ float: left;
     <section>
       <div style="width: 200px; height: 100px; border: solid 1px red; border-radius: 50%"></div>
     </section>
+    </div>
 
     <p>Donec hendrerit tempor tellus.</p>
 
