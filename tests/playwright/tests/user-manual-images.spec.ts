@@ -1,12 +1,62 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { DrupalPage, HighlightElementType } from "./drupal-page.ts";
+import dotenv from "dotenv";
+import path from "path";
 
 // We want run and complete the administrator stuff before running the form-builder stuff.
 // https://playwright.dev/docs/test-parallel
 test.describe.configure({ mode: "serial" });
 
-import dotenv from "dotenv";
-import path from "path";
 dotenv.config({ path: path.resolve(__dirname, "../.env.local") });
+
+test("cron", async ({ page }) => {
+  const drupalPage = new DrupalPage(page);
+
+  await drupalPage.goToPath("/admin/config/system/cron");
+
+  await drupalPage.highlightElement({
+    selector: '[data-drupal-selector="edit-run"] + p',
+    type: HighlightElementType.Rectangle,
+    offset: 5,
+    width: 3,
+  });
+
+  await drupalPage.takeScreenshot("cron-before");
+  const result = await drupalPage.drush("core:cron");
+  console.debug("result", { result });
+  await drupalPage.goToPath("/admin/config/system/cron");
+  await drupalPage.takeScreenshot("cron-after");
+
+  await drupalPage.revealMousePointer({
+    selector: '[data-drupal-selector="edit-run"]',
+    // position: ['left'],
+  });
+
+  await drupalPage.takeScreenshot("cron-mouse");
+
+  await drupalPage.expandSelect({
+    selector: '[data-drupal-selector="edit-interval"]',
+    hover: "6 timer",
+  });
+
+  await drupalPage.takeScreenshot("cron-interval");
+
+  await drupalPage.goToPath("/admin/config/system/cron");
+  await drupalPage.expandSelect({
+    selector: '[data-drupal-selector="edit-interval"]',
+    hover: "6 timer",
+    anchor: "center",
+  });
+  await drupalPage.takeScreenshot("cron-interval-center");
+
+  await drupalPage.goToPath("/admin/config/system/cron");
+  await drupalPage.expandSelect({
+    selector: '[data-drupal-selector="edit-interval"]',
+    hover: "6 timer",
+    anchor: "bottom",
+  });
+  await drupalPage.takeScreenshot("cron-interval-bottom");
+});
 
 const submitSelector = 'input[data-drupal-selector="edit-submit"]';
 
@@ -95,6 +145,40 @@ header.region-sticky--is-sticky + .sticky-shadow {
   await screenshot("f2-settings-empty");
   await screenshot("f2-settings-empty-f2-api", "#edit-f2-api", true);
   await screenshot("f2-settings-empty-general", "#edit-general", true);
+
+  const selector = '[name="general[queue]"]';
+  const element = page.locator(selector);
+  // await element.focus();
+  // const boundingBox = await element.boundingBox();
+  // await page.mouse.move(boundingBox.x + boundingBox.width/2, boundingBox.y - boundingBox.height/2 + 50);
+
+  console.debug(
+    await page.addStyleTag({
+      url: "http://web/modules/custom/os2forms_f2/modules/os2forms_f2_test/css/module.css",
+    }),
+    await page.addScriptTag({
+      url: "http://web/modules/custom/os2forms_f2/modules/os2forms_f2_test/js/module.js",
+    }),
+  );
+
+  // https://playwright.dev/docs/evaluating
+  // console.debug(
+  //   await page.evaluate((data) => os2forms_f2_test.expandSelect(data), {
+  //     selector,
+  //     hover: "os2forms_f2", // Hover over item by text, value or index
+  //     mousePointer: "default", // Show mouse pointer over hovered element
+  //   }),
+  // );
+
+  // console.debug(
+  //   await page.evaluate(data => os2forms_f2_test.revealMousePointer(data), {
+  //     selector,
+  //     x: boundingBox.x + boundingBox.width/2,
+  //     y: boundingBox.y - boundingBox.height/2 + 50,
+  //   })
+  // );
+
+  await screenshot("f2-settings-empty", ".page-wrapper");
 
   await goto("admin/os2forms_f2/settings");
   await page.locator('[name="f2_api[uri]"]').fill("https://f2.example.com");
@@ -248,7 +332,7 @@ screenshooting ${selector}
   await screenshot("webform-handler-select-f2", ".webform-ui-dialog");
 
   // Aarhus is very restrictive
-  await drush([
+  await drush(
     "--yes",
     "config:set",
     "os2forms_f2.settings",
@@ -271,7 +355,7 @@ screenshooting ${selector}
       },
       queue: "os2forms_f2",
     }),
-  ]);
+  );
 
   await goto(
     "admin/structure/webform/manage/os2forms_f2_test_000/handlers/add/os2forms_f2_f2",
@@ -283,7 +367,7 @@ screenshooting ${selector}
   );
 
   // Allow overriding archive target and matter properties
-  await drush([
+  await drush(
     "--yes",
     "config:set",
     "os2forms_f2.settings",
@@ -307,7 +391,7 @@ screenshooting ${selector}
       },
       queue: "os2forms_f2",
     }),
-  ]);
+  );
 
   await goto(
     "admin/structure/webform/manage/os2forms_f2_test_000/handlers/add/os2forms_f2_f2",
@@ -571,7 +655,7 @@ screenshooting ${selector}
     });
   };
 
-  await drush([
+  await drush(
     "sql:query",
     `
 TRUNCATE advancedqueue;
@@ -582,7 +666,7 @@ TRUNCATE os2forms_f2_f2_item;
 ALTER TABLE webform_submission AUTO_INCREMENT = 1;
 UPDATE webform SET next_serial = 1;
 `,
-  ]);
+  );
 
   await goto("webform/os2forms_f2_test_000");
   await screenshot("form-empty");
@@ -602,7 +686,7 @@ UPDATE webform SET next_serial = 1;
 
   await vcrRecord(context);
 
-  await drush(["advancedqueue:queue:process", "os2forms_f2"]);
+  await drush("advancedqueue:queue:process", "os2forms_f2");
 
   await goto(
     "admin/structure/webform/manage/os2forms_f2_test_000/submission/1/log",

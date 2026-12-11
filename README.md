@@ -64,7 +64,7 @@ The DDEV environment has been created by following the template on <https://gith
 ```shell name=ddev-create
 ddev config --project-type=drupal11 --docroot=web
 ddev add-on get ddev/ddev-drupal-contrib
-ddev add-on get julienloizelet/ddev-playwright
+ddev add-on get Lullabot/ddev-playwright
 ddev start
 ddev poser --no-interaction
 ddev symlink-project
@@ -134,11 +134,11 @@ task drupal:site:install
 The Danish user manual for the F2 module sits in [`docs/user-manual/da/`](docs/user-manual/da/).
 
 We use [Playwright](https://playwright.dev/) to generate images for the user manual – and perform some testing along the
-way – and we use [ddev-playwright](https://addons.ddev.com/addons/julienloizelet/ddev-playwright) to run Playwright in
+way – and we use [ddev-playwright](https://github.com/Lullabot/ddev-playwright) to run Playwright in
 the DDEV environment.
 
 Before generating the images a
-little setup must be added in `tests/Playwright/.env.local`:
+little setup must be added in `tests/playwright/.env.local`:
 
 ``` dotenv
 # Settings used to connect to a real F2 API
@@ -166,7 +166,7 @@ task user-manual:images:generate
 > If something fails, run
 >
 > ``` shell
-> open tests/Playwright/playwright-report/index.html
+> open tests/playwright/playwright-report/index.html
 > ```
 >
 > to see an error report.

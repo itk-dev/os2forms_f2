@@ -1,4 +1,4 @@
 services:
-  playwright:
+  web:
     volumes:
       - ../docs/user-manual:/docs/user-manual
