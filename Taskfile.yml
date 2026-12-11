@@ -291,14 +291,14 @@ tasks:
 
   playwright:install:
     desc: Install Playwright stuff
-    # @todo Running `ddev install-playwright` takes a looong time …
-    # cmd: ddev install-playwright
+    cmd: ddev install-playwright
 
   user-manual:images:generate:
     desc: Generate user manual images
     deps:
       - drupal:site:is-installed
-      - playwright:install
+      # @todo Running `task playwright:install` takes a looong time …
+      # - playwright:install
     cmds:
       - cmd: ddev playwright test user-manual-images.spec.ts {{.CLI_ARGS}}
         # We want to postprocess any updated images even if something fails

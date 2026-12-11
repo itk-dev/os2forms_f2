@@ -154,21 +154,21 @@ header.region-sticky--is-sticky + .sticky-shadow {
 
   console.debug(
     await page.addStyleTag({
-      url: "http://web/modules/custom/os2forms_f2/modules/os2forms_f2_test/css/styles.css",
+      url: "http://web/modules/custom/os2forms_f2/modules/os2forms_f2_test/css/module.css",
     }),
     await page.addScriptTag({
-      url: "http://web/modules/custom/os2forms_f2/modules/os2forms_f2_test/js/script.js",
+      url: "http://web/modules/custom/os2forms_f2/modules/os2forms_f2_test/js/module.js",
     }),
   );
 
   // https://playwright.dev/docs/evaluating
-  console.debug(
-    await page.evaluate((data) => os2forms_f2_test.expandSelect(data), {
-      selector,
-      hover: "os2forms_f2", // Hover over item by text, value or index
-      mousePointer: "default", // Show mouse pointer over hovered element
-    }),
-  );
+  // console.debug(
+  //   await page.evaluate((data) => os2forms_f2_test.expandSelect(data), {
+  //     selector,
+  //     hover: "os2forms_f2", // Hover over item by text, value or index
+  //     mousePointer: "default", // Show mouse pointer over hovered element
+  //   }),
+  // );
 
   // console.debug(
   //   await page.evaluate(data => os2forms_f2_test.revealMousePointer(data), {
