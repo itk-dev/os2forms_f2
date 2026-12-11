@@ -129,16 +129,16 @@ const expandSelect = ({ selector, hover, mouse, anchor }) => {
   });
   // @todo Mouse must follow hovered item!
   switch (anchor) {
-  case "bottom":
-    wrapper.style.bottom = px(window.innerHeight-rect.top-rect.height);
-    break;
-  case "center":
-    const wrapperRect = wrapper.getBoundingClientRect();
-    wrapper.style.top = px(rect.top-(wrapperRect.height-rect.height)/2);
-    break;
-  default:
-    wrapper.style.top = px(rect.top);
-    break;
+    case "bottom":
+      wrapper.style.bottom = px(window.innerHeight - rect.top - rect.height);
+      break;
+    case "center":
+      const wrapperRect = wrapper.getBoundingClientRect();
+      wrapper.style.top = px(rect.top - (wrapperRect.height - rect.height) / 2);
+      break;
+    default:
+      wrapper.style.top = px(rect.top);
+      break;
   }
 
   return wrapper;

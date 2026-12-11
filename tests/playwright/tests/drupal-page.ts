@@ -2,8 +2,8 @@ import { APIResponse, Page } from "@playwright/test";
 import path from "node:path";
 import * as cp from "node:child_process";
 import { Shescape } from "shescape";
-import {ChildProcess} from "node:child_process";
-import util from 'util';
+import { ChildProcess } from "node:child_process";
+import util from "util";
 
 const shescape = new Shescape({
   shell: true,
@@ -42,7 +42,7 @@ export class DrupalPage {
     {
       context = "drupal",
       locale = "da",
-    }: { context?: string; locale?: string; } = {},
+    }: { context?: string; locale?: string } = {},
   ) {
     this.page = page;
     this.context = context;
@@ -89,11 +89,11 @@ header.region-sticky--is-sticky + .sticky-shadow {
   }
 
   async drush(...args: string[]): Promise<any> {
-    const command = `vendor/bin/drush ${shescape.escapeAll(args).join(' ')}`
-    console.debug("drush", args, {command})
+    const command = `vendor/bin/drush ${shescape.escapeAll(args).join(" ")}`;
+    console.debug("drush", args, { command });
 
     // https://stackoverflow.com/a/64135437
-    return util.promisify(cp.exec)(command, {cwd: process.env.DDEV_APPROOT});
+    return util.promisify(cp.exec)(command, { cwd: process.env.DDEV_APPROOT });
   }
 
   async expandSelect(options: ExpandSelectOptions) {
@@ -109,11 +109,12 @@ header.region-sticky--is-sticky + .sticky-shadow {
   }
 
   private async invokeFunction(name: string, options = {}) {
+    // https://playwright.dev/docs/api/class-page#page-add-style-tag
     await this.page.addStyleTag({
-      url: "http://web/modules/custom/os2forms_f2/modules/os2forms_f2_test/css/module.css",
+      url: "http://web/modules/custom/os2forms_f2/modules/os2forms_test_playwright/assets/module.css",
     });
 
-    // @todo Use Playwright selector to get element
+    // https://playwright.dev/docs/api/class-page#page-add-script-tag
     return this.page.addScriptTag({
       type: "module",
       content: `

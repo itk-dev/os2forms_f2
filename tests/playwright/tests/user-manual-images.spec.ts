@@ -23,7 +23,7 @@ test("cron", async ({ page }) => {
 
   await drupalPage.takeScreenshot("cron-before");
   const result = await drupalPage.drush("core:cron");
-  console.debug("result", {result})
+  console.debug("result", { result });
   await drupalPage.goToPath("/admin/config/system/cron");
   await drupalPage.takeScreenshot("cron-after");
 
